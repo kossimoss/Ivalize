@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IVALIZE Fashion Studio — AI-powered editorial fashion photography with 97–100% garment accuracy and 100% model consistency. Delivered in 48 hours.">
+    <title>IVALIZE | AI Fashion Content Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: #0a0a0a; color: #fff; font-family: 'Inter', sans-serif; }
+
+        /* ── NAV ─────────────────────────────────────────── */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 20px 0;
+            background: rgba(10,10,10,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(197,157,95,0.15);
+            transition: all 0.3s;
+        }
+        .navbar.scrolled { padding: 14px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+        .nav-wrapper { display: flex; align-items: center; justify-content: space-between; }
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px; font-weight: 700;
+            color: #c59d5f; letter-spacing: 3px;
+        }
+        .nav-links { display: flex; align-items: center; gap: 36px; }
+        .nav-links a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 14px; font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #c59d5f; }
+        .btn-nav {
+            background: linear-gradient(135deg, #c59d5f, #a07840) !important;
+            color: #fff !important;
+            padding: 10px 22px !important;
+            border-radius: 6px;
+            font-weight: 600 !important;
+        }
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; background: none; border: none; padding: 4px;
+        }
+        .hamburger span { display: block; width: 24px; height: 2px; background: #c59d5f; border-radius: 2px; }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links {
+                display: none; position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(10,10,10,0.97); flex-direction: column;
+                padding: 24px 30px; gap: 20px;
+                border-bottom: 1px solid rgba(197,157,95,0.2);
+            }
+            .nav-links.open { display: flex; }
+        }
+
+        /* ── HERO SLIDESHOW ────────────────────────────────── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 140px 0 80px; position: relative; overflow: hidden;
+        }
+        .hero-slides { position: absolute; inset: 0; z-index: 0; }
+        .hero-slide {
+            position: absolute; inset: 0;
+            background-size: cover; background-position: center;
+            opacity: 0; transition: opacity 1.2s ease;
+        }
+        .hero-slide.active { opacity: 1; }
+        .hero-slide::after { content: ''; position: absolute; inset: 0; background: rgba(10,10,10,0.70); }
+        .hero-slide:nth-child(1) { background-image: url('images/fashion_hero_1.png'); }
+        .hero-slide:nth-child(2) { background-image: url('images/fashion_hero_2.png'); }
+        .hero-slide:nth-child(3) { background-image: url('images/fashion_hero_3.png'); }
+        .hero-slide:nth-child(4) { background-image: url('images/fashion_hero_4.png'); }
+        .hero-content { position: relative; z-index: 1; max-width: 700px; }
+        .tagline {
+            font-size: 13px; font-weight: 500; letter-spacing: 3px;
+            text-transform: uppercase; color: #c59d5f;
+            margin-bottom: 18px; display: block;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5.5vw, 68px);
+            font-weight: 700; line-height: 1.1;
+            color: #fff; margin-bottom: 22px;
+        }
+        .hero-subtitle {
+            font-size: 17px; color: rgba(255,255,255,0.7);
+            line-height: 1.7; margin-bottom: 36px;
+        }
+        .hero-stats { display: flex; gap: 40px; margin-bottom: 36px; flex-wrap: wrap; }
+        .hero-stat .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px; color: #c59d5f; font-weight: 700;
+        }
+        .hero-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 0.5px; }
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            padding: 14px 30px;
+            background: linear-gradient(135deg, #c59d5f, #a07840);
+            color: #fff; border: none; border-radius: 8px;
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            text-decoration: none; transition: opacity 0.3s; display: inline-block;
+        }
+        .btn-primary:hover { opacity: 0.85; }
+        .btn-secondary {
+            padding: 14px 30px; background: transparent;
+            color: #c59d5f; border: 1px solid #c59d5f;
+            border-radius: 8px; font-size: 15px; font-weight: 600;
+            cursor: pointer; text-decoration: none;
+            transition: all 0.3s; display: inline-block;
+        }
+        .btn-secondary:hover { background: rgba(197,157,95,0.1); }
+        @media (max-width: 600px) { .hero-stats { gap: 16px; } }
+
+        /* ── SECTIONS ──────────────────────────────────────── */
+        section { padding: 90px 0; }
+        .section-label {
+            font-size: 12px; font-weight: 600; letter-spacing: 3px;
+            text-transform: uppercase; color: #c59d5f;
+            margin-bottom: 14px; display: block;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 46px);
+            font-weight: 700; color: #fff; margin-bottom: 16px;
+        }
+        .section-sub {
+            font-size: 16px; color: rgba(255,255,255,0.6);
+            line-height: 1.7; max-width: 580px;
+        }
+        .alt-bg { background: #0f0f0f; }
+
+        /* ── BEFORE / AFTER ────────────────────────────────── */
+        .ba-comparison-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 24px; margin-top: 50px;
+        }
+        .ba-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(197,157,95,0.15);
+            border-radius: 14px; overflow: hidden;
+        }
+        .ba-card-inner { display: grid; grid-template-columns: 1fr 1fr; }
+        .ba-col { position: relative; }
+        .ba-col img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+        .ba-badge {
+            position: absolute; top: 10px; left: 10px;
+            padding: 4px 10px; border-radius: 4px;
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase;
+        }
+        .badge-before { background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.6); }
+        .badge-after  { background: rgba(197,157,95,0.85); color: #fff; }
+        .ba-card-caption {
+            padding: 16px 20px;
+            border-top: 1px solid rgba(197,157,95,0.1);
+        }
+        .ba-card-caption p { font-size: 13px; color: rgba(255,255,255,0.55); }
+        .ba-card-caption strong { color: #c59d5f; }
+        @media (max-width: 768px) { .ba-comparison-grid { grid-template-columns: 1fr; } }
+
+        /* ── PORTFOLIO TABS ────────────────────────────────── */
+        .portfolio-tabs {
+            display: flex; gap: 0; margin-bottom: 36px;
+            border: 1px solid rgba(197,157,95,0.2);
+            border-radius: 10px; overflow: hidden;
+        }
+        .tab-btn {
+            flex: 1; padding: 14px 10px;
+            background: transparent; border: none;
+            color: rgba(255,255,255,0.5);
+            font-size: 14px; font-weight: 500; cursor: pointer;
+            transition: all 0.3s; font-family: 'Inter', sans-serif;
+            border-right: 1px solid rgba(197,157,95,0.2);
+            text-align: center;
+        }
+        .tab-btn:last-child { border-right: none; }
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(197,157,95,0.15), rgba(160,120,64,0.1));
+            color: #c59d5f;
+        }
+        .tab-btn:hover:not(.active) {
+            color: rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.03);
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        .product-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+        .product-images { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .product-images img {
+            width: 100%; aspect-ratio: 2/3; object-fit: cover;
+            border-radius: 10px; border: 1px solid rgba(197,157,95,0.1);
+            display: block;
+        }
+        .product-info { padding: 10px 0; }
+        .product-badge {
+            display: inline-block; padding: 6px 14px;
+            background: rgba(197,157,95,0.1);
+            border: 1px solid rgba(197,157,95,0.3);
+            border-radius: 20px; font-size: 12px; color: #c59d5f;
+            margin-bottom: 16px; letter-spacing: 1px;
+        }
+        .product-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px; color: #fff; margin-bottom: 12px;
+        }
+        .product-info p {
+            font-size: 15px; color: rgba(255,255,255,0.65);
+            line-height: 1.7; margin-bottom: 24px;
+        }
+        .accuracy-bar { margin-bottom: 24px; }
+        .accuracy-label {
+            font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+            color: rgba(255,255,255,0.4); margin-bottom: 8px;
+        }
+        .accuracy-track {
+            background: rgba(255,255,255,0.06);
+            border-radius: 4px; height: 6px; overflow: hidden;
+        }
+        .accuracy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c59d5f, #f4d070);
+            border-radius: 4px;
+        }
+        .accuracy-pct {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px; color: #c59d5f;
+            margin-top: 8px; font-weight: 700;
+        }
+        .product-video { margin-top: 24px; }
+        .product-video h4 {
+            font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+            color: rgba(255,255,255,0.4); margin-bottom: 10px;
+        }
+        .product-video video {
+            width: 100%; border-radius: 10px;
+            border: 1px solid rgba(197,157,95,0.2);
+            display: block;
+        }
+        @media (max-width: 768px) { .product-showcase { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) {
+            .portfolio-tabs { flex-wrap: wrap; }
+            .tab-btn { flex: none; width: 50%; border-right: 1px solid rgba(197,157,95,0.2); }
+            .tab-btn:nth-child(even) { border-right: none; }
+        }
+
+        /* ── COLLECTION PORTFOLIO GRID (all 6 images) ──────── */
+        .collection-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 16px; margin-top: 50px;
+        }
+        .collection-item { position: relative; overflow: hidden; border-radius: 12px; }
+        .collection-item img {
+            width: 100%; aspect-ratio: 2/3; object-fit: cover;
+            display: block; transition: transform 0.5s ease;
+            border: 1px solid rgba(197,157,95,0.12);
+        }
+        .collection-item:hover img { transform: scale(1.04); }
+        .collection-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(10,10,10,0.7) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.3s;
+            display: flex; align-items: flex-end; padding: 20px;
+        }
+        .collection-item:hover .collection-overlay { opacity: 1; }
+        .collection-overlay span {
+            font-size: 13px; color: #c59d5f;
+            letter-spacing: 1px; text-transform: uppercase; font-weight: 600;
+        }
+        @media (max-width: 900px) { .collection-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .collection-grid { grid-template-columns: 1fr; } }
+
+        /* ── EDITORIAL GALLERY ─────────────────────────────── */
+        .editorial-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr);
+            gap: 10px; margin-top: 50px;
+        }
+        .editorial-item { position: relative; overflow: hidden; border-radius: 8px; cursor: pointer; }
+        .editorial-item img {
+            width: 100%; aspect-ratio: 2/3; object-fit: cover;
+            transition: transform 0.4s; display: block;
+        }
+        .editorial-item:hover img { transform: scale(1.06); }
+        .editorial-item .overlay {
+            position: absolute; inset: 0;
+            background: rgba(0,0,0,0.4); opacity: 0;
+            transition: opacity 0.3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .editorial-item:hover .overlay { opacity: 1; }
+        .editorial-item .overlay i { font-size: 20px; color: #c59d5f; }
+        @media (max-width: 900px) { .editorial-grid { grid-template-columns: repeat(3,1fr); } }
+        @media (max-width: 600px) { .editorial-grid { grid-template-columns: repeat(2,1fr); } }
+
+        /* ── BENEFITS ─────────────────────────────────────── */
+        .benefits-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 24px; margin-top: 50px;
+        }
+        .benefit-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(197,157,95,0.15);
+            border-radius: 12px; padding: 32px 26px;
+            transition: border-color 0.3s;
+        }
+        .benefit-card:hover { border-color: rgba(197,157,95,0.4); }
+        .benefit-card i { font-size: 26px; color: #c59d5f; margin-bottom: 14px; display: block; }
+        .benefit-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px; color: #fff; margin-bottom: 8px;
+        }
+        .benefit-card p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+        @media (max-width: 768px) { .benefits-grid { grid-template-columns: 1fr; } }
+
+        /* ── REVIEWS ──────────────────────────────────────── */
+        .reviews-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 24px; margin-top: 50px;
+        }
+        .review-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(197,157,95,0.15);
+            border-radius: 12px; padding: 32px 28px;
+            transition: border-color 0.3s;
+        }
+        .review-card:hover { border-color: rgba(197,157,95,0.35); }
+        .stars { color: #c59d5f; font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+        .review-text {
+            font-size: 14px; color: rgba(255,255,255,0.75);
+            line-height: 1.7; margin-bottom: 20px; font-style: italic;
+        }
+        .reviewer strong { font-size: 14px; color: #fff; display: block; }
+        .reviewer span { font-size: 12px; color: rgba(255,255,255,0.4); }
+        @media (max-width: 900px) { .reviews-grid { grid-template-columns: repeat(2,1fr); } }
+        @media (max-width: 600px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+        /* ── STATS BAR ────────────────────────────────────── */
+        .stats-bar {
+            background: linear-gradient(135deg, rgba(197,157,95,0.08), rgba(160,120,64,0.05));
+            border-top: 1px solid rgba(197,157,95,0.2);
+            border-bottom: 1px solid rgba(197,157,95,0.2);
+            padding: 48px 0;
+        }
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+        .stat-item {
+            text-align: center; padding: 0 20px;
+            border-right: 1px solid rgba(197,157,95,0.15);
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-item .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px; font-weight: 700; color: #c59d5f;
+            display: block; margin-bottom: 6px;
+        }
+        .stat-item .lbl {
+            font-size: 13px; color: rgba(255,255,255,0.5);
+            letter-spacing: 0.5px;
+        }
+        @media (max-width: 600px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+            .stat-item { border-right: none; }
+        }
+
+        /* ── CONTACT ──────────────────────────────────────── */
+        .contact { padding: 100px 0; }
+        .contact-form-container {
+            max-width: 560px; margin: 0 auto;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(197,157,95,0.2);
+            border-radius: 16px; padding: 50px 44px;
+        }
+        .form-header { text-align: center; margin-bottom: 36px; }
+        .form-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px; color: #fff; margin-bottom: 10px;
+        }
+        .form-header p { font-size: 14px; color: rgba(255,255,255,0.5); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block; font-size: 12px; font-weight: 600;
+            letter-spacing: 1px; text-transform: uppercase;
+            color: rgba(255,255,255,0.5); margin-bottom: 8px;
+        }
+        .form-group input, .form-group select {
+            width: 100%; padding: 13px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(197,157,95,0.25);
+            border-radius: 8px; color: #fff;
+            font-size: 14px; font-family: 'Inter', sans-serif;
+            outline: none; transition: border-color 0.3s;
+        }
+        .form-group input::placeholder { color: rgba(255,255,255,0.25); }
+        .form-group select option { background: #1a1a1a; }
+        .form-group input:focus, .form-group select:focus { border-color: #c59d5f; }
+        .form-submit-btn {
+            width: 100%; padding: 16px;
+            background: linear-gradient(135deg, #c59d5f, #a07840);
+            color: #fff; border: none; border-radius: 8px;
+            font-size: 15px; font-weight: 600; letter-spacing: 1px;
+            text-transform: uppercase; cursor: pointer;
+            font-family: 'Inter', sans-serif; transition: opacity 0.3s;
+        }
+        .form-submit-btn:hover { opacity: 0.88; }
+        @media (max-width: 600px) {
+            .contact-form-container { padding: 36px 24px; }
+        }
+
+        /* ── FOOTER ───────────────────────────────────────── */
+        .footer { padding: 30px 0; border-top: 1px solid rgba(197,157,95,0.15); }
+        .footer-inner {
+            display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; gap: 16px;
+        }
+        .footer p { font-size: 13px; color: rgba(255,255,255,0.35); }
+        .footer-links { display: flex; gap: 24px; }
+        .footer-links a {
+            font-size: 13px; color: rgba(255,255,255,0.35);
+            text-decoration: none; transition: color 0.3s;
+        }
+        .footer-links a:hover { color: #c59d5f; }
+
+        /* ── SCROLL TOP ───────────────────────────────────── */
+        #scrollTop {
+            position: fixed; bottom: 28px; right: 28px;
+            width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg, #c59d5f, #a07840);
+            color: #fff; border: none; cursor: pointer;
+            display: none; align-items: center; justify-content: center;
+            font-size: 16px; z-index: 999;
+        }
+        #scrollTop.visible { display: flex; }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAVIGATION ──────────────────────────────────────── -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo"><a href="index.html" style="text-decoration:none;"><h1>IVALIZE</h1></a></div>
+                <button class="hamburger" id="hamburger" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html">Home</a>
+                    <a href="fashion.html" class="active">Fashion</a>
+                    <a href="ecommerce.html">E-Commerce</a>
+                    <a href="tours.html">Property</a>
+                    <a href="#contact" class="btn-nav">Studio Consultation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ── HERO SLIDESHOW ──────────────────────────────────── -->
+    <section class="hero">
+        <div class="hero-slides">
+            <div class="hero-slide active"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="tagline">Fashion Content Studio</span>
+                <h2 class="hero-title">AI-Powered Fashion Content<br>That Actually Converts</h2>
+                <p class="hero-subtitle">IVA generates editorial-quality fashion photography with your exact garments — 97–100% accuracy, 100% model consistency, every time.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat"><div class="num">40+</div><div class="lbl">IVA Learnings</div></div>
+                    <div class="hero-stat"><div class="num">98%+</div><div class="lbl">Accuracy Rate</div></div>
+                    <div class="hero-stat"><div class="num">48hrs</div><div class="lbl">Turnaround</div></div>
+                    <div class="hero-stat"><div class="num">100%</div><div class="lbl">Model Consistency</div></div>
+                </div>
+                <div class="hero-btns">
+                    <a href="#portfolio" class="btn-primary">View Our Portfolio</a>
+                    <a href="#contact" class="btn-secondary">Get a Free Sample</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── STATS BAR ───────────────────────────────────────── -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-row">
+                <div class="stat-item"><span class="num">97–100%</span><span class="lbl">Garment Accuracy</span></div>
+                <div class="stat-item"><span class="num">100%</span><span class="lbl">Model Consistency</span></div>
+                <div class="stat-item"><span class="num">48hrs</span><span class="lbl">Delivery Turnaround</span></div>
+                <div class="stat-item"><span class="num">40+</span><span class="lbl">IVA Learnings</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── BEFORE / AFTER ─────────────────────────────────── -->
+    <section class="alt-bg">
+        <div class="container">
+            <span class="section-label">Transformation</span>
+            <h2 class="section-title">From Standard Photo to<br>Campaign-Ready Editorial</h2>
+            <p class="section-sub">The same garment. Completely transformed. This is what IVALIZE delivers — every single time.</p>
+            <div class="ba-comparison-grid">
+
+                <!-- Card 1: Jacquard -->
+                <div class="ba-card">
+                    <div class="ba-card-inner">
+                        <div class="ba-col">
+                            <img src="images/fashion_before_after_1.png" alt="Jacquard dress — standard product photo (before)">
+                            <span class="ba-badge badge-before">Before</span>
+                        </div>
+                        <div class="ba-col">
+                            <img src="images/fashion_portfolio_1.png" alt="Jacquard dress — IVALIZE editorial (after)">
+                            <span class="ba-badge badge-after">After</span>
+                        </div>
+                    </div>
+                    <div class="ba-card-caption"><p>Standard flat lay → <strong>IVALIZE Editorial</strong></p></div>
+                </div>
+
+                <!-- Card 2: Denim -->
+                <div class="ba-card">
+                    <div class="ba-card-inner">
+                        <div class="ba-col">
+                            <img src="images/fashion_before_after_2.png" alt="Denim trousers — basic product shot (before)">
+                            <span class="ba-badge badge-before">Before</span>
+                        </div>
+                        <div class="ba-col">
+                            <img src="images/fashion_portfolio_2.png" alt="Denim trousers — campaign quality (after)">
+                            <span class="ba-badge badge-after">After</span>
+                        </div>
+                    </div>
+                    <div class="ba-card-caption"><p>Basic product shot → <strong>Campaign Quality</strong></p></div>
+                </div>
+
+                <!-- Card 3: Wool -->
+                <div class="ba-card">
+                    <div class="ba-card-inner">
+                        <div class="ba-col">
+                            <img src="images/fashion_before_after_3.png" alt="Wool overcoat — unedited garment (before)">
+                            <span class="ba-badge badge-before">Before</span>
+                        </div>
+                        <div class="ba-col">
+                            <img src="images/fashion_portfolio_3.png" alt="Wool overcoat — luxury editorial (after)">
+                            <span class="ba-badge badge-after">After</span>
+                        </div>
+                    </div>
+                    <div class="ba-card-caption"><p>Unedited garment → <strong>Luxury Editorial</strong></p></div>
+                </div>
+
+                <!-- Card 4: Linen -->
+                <div class="ba-card">
+                    <div class="ba-card-inner">
+                        <div class="ba-col">
+                            <img src="images/fashion_before_after_4.png" alt="Linen wrap dress — raw shoot (before)">
+                            <span class="ba-badge badge-before">Before</span>
+                        </div>
+                        <div class="ba-col">
+                            <img src="images/fashion_portfolio_4.png" alt="Linen wrap dress — premium brand asset (after)">
+                            <span class="ba-badge badge-after">After</span>
+                        </div>
+                    </div>
+                    <div class="ba-card-caption"><p>Raw shoot → <strong>Premium Brand Asset</strong></p></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PORTFOLIO TABS ─────────────────────────────────── -->
+    <section id="portfolio">
+        <div class="container">
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title">Our Featured Collections</h2>
+            <p class="section-sub">Each garment category showcasing IVA's precision — accuracy measured on every submission.</p>
+
+            <div class="portfolio-tabs" role="tablist">
+                <button class="tab-btn active" onclick="showTab('jacquard', this)">Jacquard Dress</button>
+                <button class="tab-btn" onclick="showTab('denim', this)">Denim Trousers</button>
+                <button class="tab-btn" onclick="showTab('wool', this)">Wool Overcoat</button>
+                <button class="tab-btn" onclick="showTab('linen', this)">Linen Wrap Dress</button>
+            </div>
+
+            <!-- Jacquard Dress -->
+            <div class="tab-panel active" id="tab-jacquard">
+                <div class="product-showcase">
+                    <div class="product-images">
+                        <img src="images/fashion_before_after_1.png" alt="Jacquard dress — before">
+                        <img src="images/fashion_portfolio_1.png"    alt="Jacquard dress — IVALIZE result">
+                        <img src="images/fashion_editorial_1.png"    alt="Jacquard editorial 1">
+                        <img src="images/fashion_editorial_2.png"    alt="Jacquard editorial 2">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge">Jacquard Dress</span>
+                        <h3>Complex Textile Mastery</h3>
+                        <p>Jacquard weaves present one of the most challenging garments for AI generation — intricate patterns, raised textures and precise repeat motifs. IVA's 40+ learnings allow it to replicate every detail with remarkable fidelity.</p>
+                        <div class="accuracy-bar">
+                            <div class="accuracy-label">Garment Accuracy Rate</div>
+                            <div class="accuracy-track"><div class="accuracy-fill" style="width:97.25%"></div></div>
+                            <div class="accuracy-pct">97.25%</div>
+                        </div>
+                        <div class="product-video">
+                            <h4>Product Showcase Video</h4>
+                            <video controls preload="metadata" poster="images/fashion_portfolio_1.png">
+                                <source src="videos/jacquard_video.mp4" type="video/mp4">
+                                Your browser does not support HTML5 video.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Denim Trousers -->
+            <div class="tab-panel" id="tab-denim">
+                <div class="product-showcase">
+                    <div class="product-images">
+                        <img src="images/fashion_before_after_2.png" alt="Denim trousers — before">
+                        <img src="images/fashion_portfolio_2.png"    alt="Denim trousers — IVALIZE result">
+                        <img src="images/fashion_editorial_3.png"    alt="Denim editorial 1">
+                        <img src="images/fashion_editorial_4.png"    alt="Denim editorial 2">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge">Denim Trousers</span>
+                        <h3>Texture &amp; Wash Precision</h3>
+                        <p>Denim requires accurate replication of wash tones, fade patterns, stitching detail and fabric weight. IVA captures the exact character of each denim cut — from raw selvedge to distressed finishes.</p>
+                        <div class="accuracy-bar">
+                            <div class="accuracy-label">Garment Accuracy Rate</div>
+                            <div class="accuracy-track"><div class="accuracy-fill" style="width:99.25%"></div></div>
+                            <div class="accuracy-pct">99.25%</div>
+                        </div>
+                        <div class="product-video">
+                            <h4>Product Showcase Video</h4>
+                            <video controls preload="metadata" poster="images/fashion_portfolio_2.png">
+                                <source src="videos/denim_trousers_video.mp4" type="video/mp4">
+                                Your browser does not support HTML5 video.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wool Overcoat -->
+            <div class="tab-panel" id="tab-wool">
+                <div class="product-showcase">
+                    <div class="product-images">
+                        <img src="images/fashion_before_after_3.png" alt="Wool overcoat — before">
+                        <img src="images/fashion_portfolio_3.png"    alt="Wool overcoat — IVALIZE result">
+                        <img src="images/fashion_editorial_5.png"    alt="Wool editorial 1">
+                        <img src="images/fashion_editorial_6.png"    alt="Wool editorial 2">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge">Wool Overcoat</span>
+                        <h3>Structured Tailoring Excellence</h3>
+                        <p>Structured tailoring demands precision in silhouette, lapel shape, button placement and fabric drape. IVA achieves flawless replication of wool suiting — every seam, every fold exactly as the designer intended.</p>
+                        <div class="accuracy-bar">
+                            <div class="accuracy-label">Garment Accuracy Rate</div>
+                            <div class="accuracy-track"><div class="accuracy-fill" style="width:100%"></div></div>
+                            <div class="accuracy-pct">100%</div>
+                        </div>
+                        <div class="product-video">
+                            <h4>Product Showcase Video</h4>
+                            <video controls preload="metadata" poster="images/fashion_portfolio_3.png">
+                                <source src="videos/wool_overcoat_video.mp4" type="video/mp4">
+                                Your browser does not support HTML5 video.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linen Wrap Dress -->
+            <div class="tab-panel" id="tab-linen">
+                <div class="product-showcase">
+                    <div class="product-images">
+                        <img src="images/fashion_before_after_4.png" alt="Linen wrap dress — before">
+                        <img src="images/fashion_portfolio_4.png"    alt="Linen wrap dress — IVALIZE result">
+                        <img src="images/fashion_editorial_7.png"    alt="Linen editorial 1">
+                        <img src="images/fashion_editorial_8.png"    alt="Linen editorial 2">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-badge">Linen Wrap Dress</span>
+                        <h3>Fluid Fabric Fidelity</h3>
+                        <p>Wrap silhouettes and fluid linens require mastery of natural drape, soft edges and subtle texture. IVA renders the natural movement and breathable character of linen with editorial-grade precision.</p>
+                        <div class="accuracy-bar">
+                            <div class="accuracy-label">Garment Accuracy Rate</div>
+                            <div class="accuracy-track"><div class="accuracy-fill" style="width:97%"></div></div>
+                            <div class="accuracy-pct">97%+</div>
+                        </div>
+                        <div class="product-video">
+                            <h4>Product Showcase Video</h4>
+                            <video controls preload="metadata" poster="images/fashion_portfolio_4.png">
+                                <source src="videos/linen_wrap_dress_video.mp4" type="video/mp4">
+                                Your browser does not support HTML5 video.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── COLLECTION PORTFOLIO (all 6 images) ─────────────── -->
+    <section class="alt-bg">
+        <div class="container">
+            <span class="section-label">Collection Highlights</span>
+            <h2 class="section-title">The Full IVALIZE Collection</h2>
+            <p class="section-sub">Six portfolio-grade outputs from our fashion studio — each crafted to be campaign-ready from day one.</p>
+            <div class="collection-grid">
+                <div class="collection-item">
+                    <img src="images/fashion_portfolio_1.png" alt="Fashion portfolio 1 — Jacquard Dress">
+                    <div class="collection-overlay"><span>Jacquard Dress</span></div>
+                </div>
+                <div class="collection-item">
+                    <img src="images/fashion_portfolio_2.png" alt="Fashion portfolio 2 — Denim Trousers">
+                    <div class="collection-overlay"><span>Denim Trousers</span></div>
+                </div>
+                <div class="collection-item">
+                    <img src="images/fashion_portfolio_3.png" alt="Fashion portfolio 3 — Wool Overcoat">
+                    <div class="collection-overlay"><span>Wool Overcoat</span></div>
+                </div>
+                <div class="collection-item">
+                    <img src="images/fashion_portfolio_4.png" alt="Fashion portfolio 4 — Linen Wrap Dress">
+                    <div class="collection-overlay"><span>Linen Wrap Dress</span></div>
+                </div>
+                <div class="collection-item">
+                    <img src="images/fashion_portfolio_5.png" alt="Fashion portfolio 5 — IVA Editorial">
+                    <div class="collection-overlay"><span>IVA Editorial</span></div>
+                </div>
+                <div class="collection-item">
+                    <img src="images/fashion_portfolio_6.png" alt="Fashion portfolio 6 — IVA Editorial">
+                    <div class="collection-overlay"><span>IVA Editorial</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── EDITORIAL GALLERY ──────────────────────────────── -->
+    <section>
+        <div class="container">
+            <span class="section-label">Editorial Gallery</span>
+            <h2 class="section-title">The IVALIZE Visual Standard</h2>
+            <p class="section-sub">Ten editorial-quality images demonstrating the full range of IVA's fashion content capability.</p>
+            <div class="editorial-grid">
+                <div class="editorial-item"><img src="images/fashion_editorial_1.png"  alt="Editorial 1" loading="lazy"><div class="overlay"><i class="fas fa-expand"></i></div></div>
+                <div class="editorial-item"><img src="images/fashion_editorial_2.png"  alt="Editorial 2" loading="lazy"><div class="overlay"><i class="fas fa-expand"></i></div></div>
+                <div class="editorial-item"><img src="images/fashion_editorial_3.png"  alt="Editorial 3" loading="lazy"><div class="overlay"><i class="fas fa-expand"></i></div></div>
+                <div class="editorial-item"><img src="images/fashion_editorial_4.png"  alt="Editorial 4" loading="lazy"><div class="overlay"><i class="fas fa-expand"></i></div></div>
+                <div class="editorial-item"><img src="images/fashion_editorial_5.png"  alt="Editorial 5" loading="lazy"><div class="overlay"><i class="fas fa-expand"></i></div></div>
+                <div class="editorial-item"><img src="images/fashion_editorial_6.png"  alt="Editorial 6" loading="lazy"><div class="overlay"><i class="fas fa-expand"></i></div></div>
+                <div class="editorial-item"><img src="images/fashion_editorial_7.png"  alt="Editorial 7" loading="lazy"><div class="overlay"><i class="fas fa-expand"></i></div></div>
+                <div class="editorial-item"><img src="images/fashion_editorial_8.png"  alt="Editorial 8" loading="lazy"><div class="overlay"><i class="fas fa-expand"></i></div></div>
+                <div class="editorial-item"><img src="images/fashion_editorial_9.png"  alt="Editorial 9" loading="lazy"><div class="overlay"><i class="fas fa-expand"></i></div></div>
+                <div class="editorial-item"><img src="images/fashion_editorial_10.png" alt="Editorial 10" loading="lazy"><div class="overlay"><i class="fas fa-expand"></i></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── WHY IVALIZE / BENEFITS ────────────────────────── -->
+    <section class="alt-bg">
+        <div class="container">
+            <span class="section-label">Why IVALIZE</span>
+            <h2 class="section-title">The Smarter Way to Create<br>Fashion Content</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-camera"></i>
+                    <h4>IVA Editorial Photography</h4>
+                    <p>Our proprietary AI generates images indistinguishable from luxury fashion shoots — campaign-ready out of the box.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-box-open"></i>
+                    <h4>Complete Asset Package</h4>
+                    <p>4 editorial images + 1 cinematic video per garment. Full campaign toolkit delivered in a single brief.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-tshirt"></i>
+                    <h4>97–100% Garment Accuracy</h4>
+                    <p>Every texture, colour, pattern and silhouette detail is replicated with obsessive precision across all outputs.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h4>100% Model Consistency</h4>
+                    <p>The same model face, build and styling across your entire collection — essential for brand coherence.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-bolt"></i>
+                    <h4>48-Hour Turnaround</h4>
+                    <p>Full garment shoot — briefed, generated, reviewed and delivered — in under 48 hours. No scheduling, no delays.</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Cost-Effective at Scale</h4>
+                    <p>Traditional fashion shoots cost £3,000–£10,000 per day. IVALIZE delivers comparable quality at a fraction of the cost.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── REVIEWS ──────────────────────────────────────────── -->
+    <section>
+        <div class="container">
+            <span class="section-label">Client Reviews</span>
+            <h2 class="section-title">What Fashion Brands Say</h2>
+            <p class="section-sub">Real feedback from brands that have transformed their content strategy with IVALIZE.</p>
+            <div class="reviews-grid">
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The Jacquard Dress results were extraordinary. The AI captured every detail of our intricate weave — we used the images directly in our campaign without a single edit. Our engagement rate increased 34%."</p>
+                    <div class="reviewer">
+                        <strong>Isabella Hart</strong>
+                        <span>Creative Director, Maison Luxe</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"We switched from traditional photography entirely. IVALIZE delivers the same quality at a fifth of the cost — and we turn around a full collection in 48 hours instead of scheduling a 3-day studio session."</p>
+                    <div class="reviewer">
+                        <strong>Oliver Bennett</strong>
+                        <span>Head of E-Commerce, The Prestige Label</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The 48-hour turnaround is genuinely a game-changer for trend-reactive brands like ours. IVALIZE lets us capitalise on micro-trends before they peak — our sell-through rate has improved significantly."</p>
+                    <div class="reviewer">
+                        <strong>Sophia Williams</strong>
+                        <span>Brand Manager, Velours Atelier</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"IVALIZE has completely transformed how we present new arrivals. The model consistency across our entire collection gives us a cohesive brand look we could never achieve affordably with human shoots."</p>
+                    <div class="reviewer">
+                        <strong>James Thornton</strong>
+                        <span>Founder, Thornton &amp; Co.</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The accuracy is remarkable — our team was convinced one of the IVALIZE outputs was a real studio shoot. We now use it for all new-season product photography across six garment categories."</p>
+                    <div class="reviewer">
+                        <strong>Charlotte Davies</strong>
+                        <span>Head of Marketing, Silk &amp; Stone</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"From a pure ROI perspective, IVALIZE pays for itself on the first garment. We reduced our content production budget by 70% while increasing output volume threefold. The maths are undeniable."</p>
+                    <div class="reviewer">
+                        <strong>Michael Ashford</strong>
+                        <span>COO, Crown &amp; Thread</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CONTACT ───────────────────────────────────────────── -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-form-container">
+                <div class="form-header">
+                    <h3>Request Your Free Sample</h3>
+                    <p>Send us one garment and we'll show you exactly what IVALIZE can deliver.</p>
+                </div>
+                <form name="fashion-contact" method="POST" data-netlify="true">
+                    <input type="hidden" name="form-name" value="fashion-contact" />
+                    <div class="form-group">
+                        <label>Business Name</label>
+                        <input type="text" name="business_name" placeholder="Your brand" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Website URL</label>
+                        <input type="url" name="website" placeholder="https://yourbrand.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="your@brand.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Monthly Revenue</label>
+                        <select name="monthly_revenue">
+                            <option value="" disabled selected>Select range</option>
+                            <option>Under £10K</option>
+                            <option>£10K – £50K</option>
+                            <option>£50K – £200K</option>
+                            <option>£200K+</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="form-submit-btn">Request Free Sample &rarr;</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ──────────────────────────────────────────── -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p>&copy; 2026 IVALIZE. AI-Powered Premium Content.</p>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="fashion.html">Fashion</a>
+                    <a href="ecommerce.html">E-Commerce</a>
+                    <a href="tours.html">Property</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        /* ── Tab switching ─────────────────────────── */
+        function showTab(id, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + id).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        /* ── Hero slideshow ────────────────────────── */
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        setInterval(() => {
+            slides[slideIndex].classList.remove('active');
+            slideIndex = (slideIndex + 1) % slides.length;
+            slides[slideIndex].classList.add('active');
+        }, 4500);
+
+        /* ── Mobile nav ────────────────────────────── */
+        const hamburger = document.getElementById('hamburger');
+        const navLinks  = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        document.querySelectorAll('.nav-links a').forEach(a =>
+            a.addEventListener('click', () => navLinks.classList.remove('open'))
+        );
+
+        /* ── Scroll effects ────────────────────────── */
+        const navbar = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+            scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+        });
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+</html>

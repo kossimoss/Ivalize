@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IVALIZE E-COMMERCE — Premium AI-generated product photography and cinematic assets for luxury brands. Campaign-ready in 48 hours.">
+    <title>IVALIZE E-COMMERCE | Premium Product Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: #0a0a0a; color: #fff; font-family: 'Inter', sans-serif; }
+
+        /* ── NAV ── */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 0; background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(197,157,95,0.15); transition: all 0.3s; }
+        .navbar.scrolled { padding: 14px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+        .nav-wrapper { display: flex; align-items: center; justify-content: space-between; }
+        .logo h1 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #c59d5f; letter-spacing: 3px; }
+        .nav-links { display: flex; align-items: center; gap: 36px; }
+        .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.5px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #c59d5f; }
+        .btn-nav { background: linear-gradient(135deg, #c59d5f, #a07840) !important; color: #fff !important; padding: 10px 22px !important; border-radius: 6px; font-weight: 600 !important; }
+        .btn-nav:hover { opacity: 0.85; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: #c59d5f; border-radius: 2px; }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.97); flex-direction: column; padding: 24px 30px; gap: 20px; border-bottom: 1px solid rgba(197,157,95,0.2); }
+            .nav-links.open { display: flex; }
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 88vh;
+            display: flex; align-items: center;
+            padding: 140px 0 80px;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 50% 40%, rgba(197,157,95,0.07) 0%, transparent 65%),
+                radial-gradient(ellipse at 10% 80%, rgba(197,157,95,0.04) 0%, transparent 55%),
+                #0a0a0a;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c59d5f' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        .hero-content { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+        .tagline { font-size: 13px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #c59d5f; margin-bottom: 18px; display: block; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5.5vw, 68px); font-weight: 700; line-height: 1.1; color: #fff; margin-bottom: 22px; }
+        .hero-subtitle { font-size: 17px; color: rgba(255,255,255,0.65); line-height: 1.7; max-width: 580px; margin: 0 auto 36px; }
+        .hero-subtitle strong { color: #c59d5f; }
+        .hero-cta { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-flex; flex-direction: column; align-items: center;
+            padding: 16px 36px; background: linear-gradient(135deg, #c59d5f, #a07840);
+            color: #fff; border: none; border-radius: 10px; text-decoration: none;
+            cursor: pointer; transition: opacity 0.3s, transform 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary span:first-child { font-size: 16px; font-weight: 600; letter-spacing: 0.5px; }
+        .btn-subtext { font-size: 12px; color: rgba(255,255,255,0.72); margin-top: 4px; font-style: italic; letter-spacing: 0; }
+        .btn-primary:hover { opacity: 0.87; transform: translateY(-2px); }
+        .btn-outline {
+            display: inline-flex; align-items: center;
+            padding: 16px 36px; background: transparent;
+            color: rgba(255,255,255,0.75); border: 1px solid rgba(197,157,95,0.4);
+            border-radius: 10px; text-decoration: none;
+            cursor: pointer; transition: all 0.3s;
+            font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 500;
+        }
+        .btn-outline:hover { border-color: #c59d5f; color: #c59d5f; }
+
+        /* ── STATS BAR ── */
+        .stats-bar { background: #0f0f0f; padding: 50px 0; border-top: 1px solid rgba(197,157,95,0.12); border-bottom: 1px solid rgba(197,157,95,0.12); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; text-align: center; }
+        .stat-number { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: #c59d5f; margin-bottom: 6px; line-height: 1; }
+        .stat-label { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 1px; text-transform: uppercase; }
+        @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2,1fr); gap: 26px 16px; } }
+
+        /* ── HOW IT WORKS ── */
+        .how-it-works { padding: 90px 0; background: #0a0a0a; }
+        .hiw-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; margin-top: 56px; }
+        .hiw-step { text-align: center; position: relative; }
+        .hiw-step:not(:last-child)::after {
+            content: '→';
+            position: absolute; right: -22px; top: 28px;
+            color: rgba(197,157,95,0.3); font-size: 20px;
+        }
+        .step-num { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; color: rgba(197,157,95,0.12); line-height: 1; margin-bottom: 16px; }
+        .hiw-step h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; margin-bottom: 10px; }
+        .hiw-step p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+        @media (max-width: 768px) { .hiw-grid { grid-template-columns: 1fr; gap: 32px; } .hiw-step::after { display: none; } }
+
+        /* ── SECTION COMMON ── */
+        .section-label { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #c59d5f; margin-bottom: 14px; display: block; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 42px); font-weight: 700; color: #fff; margin-bottom: 10px; }
+        .section-sub { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.6; max-width: 580px; }
+
+        /* ── PORTFOLIO / BRAND SHOWCASES ── */
+        .portfolio { padding: 100px 0; }
+
+        /* Brand showcase card */
+        .asset-showcase {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(197,157,95,0.2);
+            border-radius: 20px;
+            padding: 44px 40px;
+            margin-bottom: 40px;
+            transition: border-color 0.35s;
+        }
+        .asset-showcase:hover { border-color: rgba(197,157,95,0.38); }
+        .brand-header { margin-bottom: 30px; }
+        .brand-header h2 { font-family: 'Playfair Display', serif; color: #c59d5f; font-size: 30px; margin-bottom: 8px; }
+        .brand-header p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.65; max-width: 640px; }
+
+        /* Ecommerce grid: stills | video */
+        .ecommerce-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+        @media (max-width: 860px) { .ecommerce-grid { grid-template-columns: 1fr; } }
+
+        /* Asset image grid */
+        .asset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+        .asset-grid img { width: 100%; border-radius: 12px; border: 1px solid rgba(197,157,95,0.25); transition: transform 0.3s, border-color 0.3s; display: block; }
+        .asset-grid img:hover { transform: scale(1.02); border-color: #c59d5f; }
+        .asset-grid-3 { grid-template-columns: repeat(3, 1fr) !important; }
+        @media (max-width: 680px) { .asset-grid-3 { grid-template-columns: 1fr !important; } }
+
+        /* Vertical video container */
+        .vertical-video-container { max-width: 340px; margin: 0 auto; }
+        .vertical-video-container video { width: 100%; border-radius: 14px; border: 1px solid rgba(197,157,95,0.3); display: block; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+        .video-label { display: block; text-align: center; margin-top: 10px; font-size: 11px; color: #c59d5f; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Brand separator */
+        .brand-separator { margin: 0 0 40px; border: none; border-top: 1px solid rgba(197,157,95,0.08); }
+
+        /* ── REVIEWS ── */
+        .reviews { padding: 90px 0; background: #0f0f0f; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 50px; }
+        .review-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(197,157,95,0.15); border-radius: 12px; padding: 30px 26px; transition: border-color 0.3s; }
+        .review-card:hover { border-color: rgba(197,157,95,0.3); }
+        .stars { color: #c59d5f; font-size: 13px; margin-bottom: 14px; letter-spacing: 2px; }
+        .review-text { font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+        .reviewer strong { font-size: 14px; color: #fff; display: block; }
+        .reviewer span { font-size: 12px; color: rgba(255,255,255,0.38); }
+        @media (max-width: 900px) { .reviews-grid { grid-template-columns: repeat(2,1fr); } }
+        @media (max-width: 580px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+        /* ── CONTACT ── */
+        .contact { padding: 100px 0; }
+        .contact-form-container { max-width: 540px; margin: 0 auto; background: rgba(255,255,255,0.02); border: 1px solid rgba(197,157,95,0.2); border-radius: 16px; padding: 50px 44px; }
+        .form-header { text-align: center; margin-bottom: 34px; }
+        .form-header h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; margin-bottom: 10px; }
+        .form-header p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+        .form-group input, .form-group select { width: 100%; padding: 13px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(197,157,95,0.25); border-radius: 8px; color: #fff; font-size: 14px; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.3s; }
+        .form-group input::placeholder { color: rgba(255,255,255,0.25); }
+        .form-group select option { background: #1a1a1a; }
+        .form-group input:focus, .form-group select:focus { border-color: #c59d5f; }
+        .form-submit-btn { width: 100%; padding: 16px; background: linear-gradient(135deg, #c59d5f, #a07840); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.3s, transform 0.2s; }
+        .form-submit-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+        @media (max-width: 560px) { .contact-form-container { padding: 34px 20px; } }
+
+        /* ── FOOTER ── */
+        .footer { padding: 30px 0; border-top: 1px solid rgba(197,157,95,0.12); }
+        .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .footer p { font-size: 13px; color: rgba(255,255,255,0.32); }
+        .footer-links { display: flex; gap: 24px; }
+        .footer-links a { font-size: 13px; color: rgba(255,255,255,0.32); text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: #c59d5f; }
+        @media (max-width: 600px) { .footer-inner { justify-content: center; text-align: center; } }
+
+        /* ── SCROLL TOP ── */
+        #scrollTop { position: fixed; bottom: 28px; right: 28px; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #c59d5f, #a07840); color: #fff; border: none; cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 16px; z-index: 999; }
+        #scrollTop.visible { display: flex; }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════════ NAV ═══════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo"><a href="index.html" style="text-decoration:none;"><h1>IVALIZE</h1></a></div>
+                <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html">Home</a>
+                    <a href="fashion.html">Fashion</a>
+                    <a href="tours.html">Property</a>
+                    <a href="#portfolio" class="active">Portfolio</a>
+                    <a href="#contact" class="btn-nav">Get a Sample</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="tagline">E-Commerce Evolution</span>
+                <h1 class="hero-title">From Product Shots to<br>Premium Lifestyle Campaigns</h1>
+                <p class="hero-subtitle">
+                    Elevate your product photography into high-converting lifestyle assets.
+                    No studio, no lighting crews — just campaign-ready perfection in
+                    <strong>48 hours</strong>.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn-primary">
+                        <span>Transform Your Catalog</span>
+                        <span class="btn-subtext">Free AI sample for your brand</span>
+                    </a>
+                    <a href="#portfolio" class="btn-outline">View Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ STATS BAR ═══════════════════ -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">48hrs</div>
+                    <div class="stat-label">Turnaround</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Avg CTR Increase</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">98%+</div>
+                    <div class="stat-label">Accuracy Rate</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">Zero</div>
+                    <div class="stat-label">Studio or Crew Needed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ HOW IT WORKS ═══════════════════ -->
+    <section class="how-it-works">
+        <div class="container">
+            <span class="section-label">The Process</span>
+            <h2 class="section-title">Campaign-Ready in Three Steps</h2>
+            <p class="section-sub">No studio scheduling, no lighting rigs, no reshoots. IVA transforms your raw product shots into premium campaign assets with precision and speed.</p>
+            <div class="hiw-grid">
+                <div class="hiw-step">
+                    <div class="step-num">01</div>
+                    <h3>Send Your Raw Shots</h3>
+                    <p>Share your existing product photography — any quality, any background. IVA analyses composition, light source, and brand aesthetic.</p>
+                </div>
+                <div class="hiw-step">
+                    <div class="step-num">02</div>
+                    <h3>IVA Creates Your Campaign</h3>
+                    <p>Our AI generates editorial-grade stills, lifestyle backgrounds, and optional motion assets — all matched to your brand's visual identity.</p>
+                </div>
+                <div class="hiw-step">
+                    <div class="step-num">03</div>
+                    <h3>Receive in 48 Hours</h3>
+                    <p>Full-resolution assets delivered, ready for Amazon, social media, paid ads, and campaign landing pages. 100% usage rights included.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ PORTFOLIO ═══════════════════ -->
+    <section id="portfolio" class="portfolio" style="background:#0f0f0f;">
+        <div class="container">
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title">Real Brands. Real Campaigns.</h2>
+            <p class="section-sub">From luxury fragrance to botanical skincare — every asset created from raw product shots, no studio required.</p>
+
+            <!-- ── BRAND 01: NASEEM ── -->
+            <div class="asset-showcase" style="margin-top: 60px;">
+                <div class="brand-header">
+                    <h2>Naseem — Luxury Fragrance</h2>
+                    <p>A masterclass in metallic textures and ambient lighting. We created a full suite of editorial stills and social-first motion assets for the French Vanilla Parfum — straight from raw product shots, no studio booked.</p>
+                </div>
+                <div class="ecommerce-grid">
+                    <div class="asset-grid">
+                        <img src="images/Naseem1.jpg" alt="Naseem French Vanilla editorial still 1" loading="lazy">
+                        <img src="images/Naseem2.jpg" alt="Naseem French Vanilla editorial still 2" loading="lazy">
+                    </div>
+                    <div class="vertical-video-container">
+                        <video controls loop muted playsinline>
+                            <source src="videos/Nasseem1.mp4" type="video/mp4">
+                        </video>
+                        <span class="video-label">Campaign Motion Asset</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="brand-separator">
+
+            <!-- ── BRAND 02: MOKSA ── -->
+            <div class="asset-showcase">
+                <div class="brand-header">
+                    <h2>Moksa — Ayurvedic Skincare</h2>
+                    <p>Highlighting botanical ingredients through high-detail macros. From aquatic dew-drops to golden elixir tones, IVA captures the essence of the formula — creating a three-image editorial that outperformed two previous studio shoots.</p>
+                </div>
+                <div class="asset-grid asset-grid-3">
+                    <img src="images/Moksa_Virajati_Editorial_1_Floral_Illumination_4K.jpg" alt="Moksa Floral Illumination editorial" loading="lazy">
+                    <img src="images/Moksa_Virajati_Editorial_2_Golden_Elixir_4K.jpg" alt="Moksa Golden Elixir editorial" loading="lazy">
+                    <img src="images/Moksa_Virajati_Editorial_3_Aquatic_Dewdrop_4K.jpg" alt="Moksa Aquatic Dewdrop editorial" loading="lazy">
+                </div>
+            </div>
+
+            <hr class="brand-separator">
+
+            <!-- ── BRAND 03: BRAMLEY ── -->
+            <div class="asset-showcase">
+                <div class="brand-header">
+                    <h2>Bramley — Kombucha Serum</h2>
+                    <p>Blending high-end editorial photography with social-proof UGC styles. Perfect consistency across diverse settings — from studio lighting to lifestyle "in-hand" video. Full campaign from product shots to live assets in under 48 hours.</p>
+                </div>
+                <div class="ecommerce-grid">
+                    <div class="asset-grid">
+                        <img src="images/pFbKiZNO.jpg" alt="Bramley Tea Ferment editorial still" loading="lazy">
+                        <img src="images/oVtQV7Ki.jpg" alt="Bramley Apple Blossom editorial still" loading="lazy">
+                    </div>
+                    <div class="vertical-video-container">
+                        <video controls loop muted playsinline>
+                            <source src="videos/UGCPackage2.mp4" type="video/mp4">
+                        </video>
+                        <span class="video-label">UGC Style Social Asset</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══════════════════ REVIEWS ═══════════════════ -->
+    <section class="reviews">
+        <div class="container">
+            <span class="section-label">Client Reviews</span>
+            <h2 class="section-title">What Brands Say About IVALIZE</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The Naseem campaign assets were unlike anything we'd seen from a traditional studio. The metallic lighting IVA achieved on the French Vanilla flacon was extraordinary — and we had the full suite in 36 hours."</p>
+                    <div class="reviewer">
+                        <strong>Layla Al-Rashid</strong>
+                        <span>Brand Director, Naseem Parfums</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The Moksa editorials captured the botanical essence of our formulas better than two previous studio shoots. The Aquatic Dewdrop image alone drove a 38% increase in product page conversion."</p>
+                    <div class="reviewer">
+                        <strong>Priya Mehta</strong>
+                        <span>Founder, Moksa Virajati Skincare</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"IVALIZE gave us studio-quality editorial photography AND social-native UGC content in the same brief. The Bramley campaign went from product shots to live campaign in under 48 hours. Remarkable."</p>
+                    <div class="reviewer">
+                        <strong>Sophie Clarke</strong>
+                        <span>Head of Marketing, Bramley London</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"We were spending £8,000 per campaign shoot. IVALIZE produces equivalent — often superior — results at a fraction of the cost. Our cost-per-asset dropped by 70% and turnaround went from 3 weeks to 48 hours."</p>
+                    <div class="reviewer">
+                        <strong>James Hargreaves</strong>
+                        <span>E-Commerce Director, Luxe Collective</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The consistency across our full product range is what really sets IVALIZE apart. Every SKU looks like it was shot in the same premium studio session — but we never booked a single studio day."</p>
+                    <div class="reviewer">
+                        <strong>Amara Osei</strong>
+                        <span>Creative Director, Auric Beauty</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"From raw product shots to full campaign assets — the IVA transformation is genuinely jaw-dropping. Our Amazon listing CTR increased by 44% within two weeks of switching to IVALIZE photography."</p>
+                    <div class="reviewer">
+                        <strong>Daniel Frost</strong>
+                        <span>CEO, Obsidian Supplements</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ CONTACT ═══════════════════ -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-form-container">
+                <div class="form-header">
+                    <h3>Ready for Your Campaign?</h3>
+                    <p>Send us your raw product shots and tell us your brand's vibe. We'll handle the rest — campaign-ready assets in 48 hours.</p>
+                </div>
+                <form name="ecommerce-inquiry" method="POST" data-netlify="true" class="consultation-form">
+                    <input type="hidden" name="form-name" value="ecommerce-inquiry">
+                    <div class="form-group">
+                        <label for="url">Brand Website URL</label>
+                        <input type="url" id="url" name="url" required placeholder="https://yourbrand.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Main Category</label>
+                        <select id="category" name="category" required>
+                            <option value="" disabled selected>Select your category</option>
+                            <option value="skincare">Skincare / Cosmetics</option>
+                            <option value="perfume">Luxury Fragrance</option>
+                            <option value="accessories">Jewellery &amp; Accessories</option>
+                            <option value="wellness">Wellness &amp; Supplements</option>
+                            <option value="homeware">Homeware &amp; Lifestyle</option>
+                            <option value="other">Other Premium Goods</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="your@brand.com">
+                    </div>
+                    <button type="submit" class="form-submit-btn">Request a Free Sample Asset &rarr;</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p>&copy; 2026 IVALIZE. AI-Powered Premium Content.</p>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="fashion.html">Fashion</a>
+                    <a href="ecommerce.html">E-Commerce</a>
+                    <a href="tours.html">Property</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        // ── Hamburger toggle ──
+        const hamburger = document.getElementById('hamburger');
+        const navLinks  = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        document.querySelectorAll('.nav-links a').forEach(a =>
+            a.addEventListener('click', () => navLinks.classList.remove('open'))
+        );
+
+        // ── Navbar scroll shrink ──
+        const navbar = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+            scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+        });
+
+        // ── Scroll to top ──
+        scrollTopBtn.addEventListener('click', () =>
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+        );
+    </script>
+
+</body>
+</html>

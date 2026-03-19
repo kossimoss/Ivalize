@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IVALIZE TOURS — We transform your listing photos into premium cinematic tours without entering the property. No scheduling. No crews. 48-hour delivery.">
+    <title>IVALIZE TOURS | Photo to Cinematic Video</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: #0a0a0a; color: #fff; font-family: 'Inter', sans-serif; }
+
+        /* ── NAV ── */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 0; background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(197,157,95,0.15); transition: all 0.3s; }
+        .navbar.scrolled { padding: 14px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+        .nav-wrapper { display: flex; align-items: center; justify-content: space-between; }
+        .logo h1 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #c59d5f; letter-spacing: 3px; }
+        .nav-links { display: flex; align-items: center; gap: 36px; }
+        .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.5px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #c59d5f; }
+        .btn-nav { background: linear-gradient(135deg, #c59d5f, #a07840) !important; color: #fff !important; padding: 10px 22px !important; border-radius: 6px; font-weight: 600 !important; }
+        .btn-nav:hover { opacity: 0.85; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+        .hamburger span { display: block; width: 24px; height: 2px; background: #c59d5f; border-radius: 2px; }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10,10,10,0.97); flex-direction: column; padding: 24px 30px; gap: 20px; border-bottom: 1px solid rgba(197,157,95,0.2); }
+            .nav-links.open { display: flex; }
+        }
+
+        /* ── HERO ── */
+        .hero { min-height: 85vh; display: flex; align-items: center; padding: 140px 0 80px; text-align: center; background: radial-gradient(ellipse at 50% 40%, rgba(197,157,95,0.07) 0%, transparent 65%), #0a0a0a; }
+        .hero-content { max-width: 760px; margin: 0 auto; }
+        .tagline { font-size: 13px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: #c59d5f; margin-bottom: 18px; display: block; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(40px, 6vw, 72px); font-weight: 700; line-height: 1.1; color: #fff; margin-bottom: 22px; }
+        .hero-subtitle { font-size: 18px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 14px; max-width: 560px; margin-left: auto; margin-right: auto; }
+        .hero-proof { font-size: 13px; color: rgba(197,157,95,0.8); letter-spacing: 1px; margin-bottom: 36px; }
+        .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { padding: 14px 32px; background: linear-gradient(135deg, #c59d5f, #a07840); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; transition: opacity 0.3s; letter-spacing: 0.5px; }
+        .btn-primary:hover { opacity: 0.85; }
+        .btn-outline { padding: 14px 32px; background: transparent; color: #c59d5f; border: 1px solid #c59d5f; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.3s; }
+        .btn-outline:hover { background: rgba(197,157,95,0.1); }
+
+        /* ── HOW IT WORKS (3 steps) ── */
+        .how { padding: 80px 0; background: #0f0f0f; border-top: 1px solid rgba(197,157,95,0.1); border-bottom: 1px solid rgba(197,157,95,0.1); }
+        .how-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; margin-top: 40px; }
+        .how-step { text-align: center; padding: 30px 20px; }
+        .how-step .step-num { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #c59d5f, #a07840); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #fff; }
+        .how-step h4 { font-family: 'Playfair Display', serif; font-size: 17px; color: #fff; margin-bottom: 8px; }
+        .how-step p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+        @media (max-width: 700px) { .how-steps { grid-template-columns: 1fr; } }
+
+        /* ── PORTFOLIO SECTION ── */
+        .portfolio { padding: 100px 0; }
+        .section-label { font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #c59d5f; margin-bottom: 14px; display: block; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 42px); font-weight: 700; color: #fff; margin-bottom: 10px; }
+        .section-sub { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.6; max-width: 600px; }
+
+        /* Tour card header */
+        .tour-header { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid rgba(197,157,95,0.1); }
+        .tour-header h2 { font-family: 'Playfair Display', serif; color: #c59d5f; font-size: 28px; margin-bottom: 6px; }
+        .tour-header p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; max-width: 600px; }
+
+        /* Column labels */
+        .label-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 4px; margin-bottom: 12px; }
+        .label-badge.before { color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+        .label-badge.after  { color: #c59d5f; background: rgba(197,157,95,0.08); border: 1px solid rgba(197,157,95,0.25); }
+
+        /* BA grid: photos | video */
+        .ba-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: start; margin-top: 10px; }
+        .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .ph img { display: block; width: 100%; height: 100px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(197,157,95,0.15); transition: border-color 0.3s; }
+        .ph img:hover { border-color: rgba(197,157,95,0.4); }
+        .video-wrap { border: 1px solid rgba(197,157,95,0.3); border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+        .video-wrap video { display: block; width: 100%; height: auto; }
+        @media (max-width: 860px) { .ba-grid { grid-template-columns: 1fr; } }
+
+        /* Case study stats */
+        .case-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 28px; }
+        .case-stat { background: rgba(197,157,95,0.04); border: 1px solid rgba(197,157,95,0.18); border-radius: 10px; padding: 18px; text-align: center; }
+        .case-stat .num { font-family: 'Playfair Display', serif; font-size: 26px; color: #c59d5f; font-weight: 700; }
+        .case-stat .lbl { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+        @media (max-width: 560px) { .case-stats { grid-template-columns: 1fr; } }
+
+        /* Separator between tours */
+        .tour-separator { margin: 90px 0; border: none; border-top: 1px solid rgba(197,157,95,0.15); }
+
+        /* ── STATS BAR ── */
+        .stats-bar { background: #0f0f0f; padding: 70px 0; border-top: 1px solid rgba(197,157,95,0.1); border-bottom: 1px solid rgba(197,157,95,0.1); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; text-align: center; }
+        .stat-number { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 700; color: #c59d5f; margin-bottom: 8px; }
+        .stat-label { font-size: 13px; color: rgba(255,255,255,0.45); letter-spacing: 1px; text-transform: uppercase; }
+        @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2,1fr); gap: 28px 16px; } }
+
+        /* ── REVIEWS ── */
+        .reviews { padding: 90px 0; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 50px; }
+        .review-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(197,157,95,0.15); border-radius: 12px; padding: 30px 26px; }
+        .stars { color: #c59d5f; font-size: 13px; margin-bottom: 14px; letter-spacing: 2px; }
+        .review-text { font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.7; margin-bottom: 18px; font-style: italic; }
+        .reviewer strong { font-size: 14px; color: #fff; display: block; }
+        .reviewer span { font-size: 12px; color: rgba(255,255,255,0.38); }
+        @media (max-width: 900px) { .reviews-grid { grid-template-columns: repeat(2,1fr); } }
+        @media (max-width: 580px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+        /* ── CONTACT ── */
+        .contact { padding: 100px 0; background: #0f0f0f; }
+        .contact-form-container { max-width: 540px; margin: 0 auto; background: rgba(255,255,255,0.02); border: 1px solid rgba(197,157,95,0.2); border-radius: 16px; padding: 50px 44px; }
+        .form-header { text-align: center; margin-bottom: 34px; }
+        .form-header h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: #fff; margin-bottom: 10px; }
+        .form-header p { font-size: 14px; color: rgba(255,255,255,0.5); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+        .form-group input, .form-group select { width: 100%; padding: 13px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(197,157,95,0.25); border-radius: 8px; color: #fff; font-size: 14px; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.3s; }
+        .form-group input::placeholder { color: rgba(255,255,255,0.25); }
+        .form-group select option { background: #1a1a1a; }
+        .form-group input:focus, .form-group select:focus { border-color: #c59d5f; }
+        .form-submit-btn { width: 100%; padding: 16px; background: linear-gradient(135deg, #c59d5f, #a07840); color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; font-family: 'Inter', sans-serif; transition: opacity 0.3s; }
+        .form-submit-btn:hover { opacity: 0.88; }
+        @media (max-width: 560px) { .contact-form-container { padding: 34px 20px; } }
+
+        /* ── FOOTER ── */
+        .footer { padding: 30px 0; border-top: 1px solid rgba(197,157,95,0.12); }
+        .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .footer p { font-size: 13px; color: rgba(255,255,255,0.32); }
+        .footer-links { display: flex; gap: 24px; }
+        .footer-links a { font-size: 13px; color: rgba(255,255,255,0.32); text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: #c59d5f; }
+
+        /* SCROLL TOP */
+        #scrollTop { position: fixed; bottom: 28px; right: 28px; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #c59d5f, #a07840); color: #fff; border: none; cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 16px; z-index: 999; }
+        #scrollTop.visible { display: flex; }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo"><h1>IVALIZE</h1></div>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html">Home</a>
+                    <a href="fashion.html">Fashion</a>
+                    <a href="ecommerce.html">E-Commerce</a>
+                    <a href="#portfolio" class="active">Portfolio</a>
+                    <a href="#contact" class="btn-nav">Book Tour</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="tagline">Elevating Every Stay</span>
+                <h2 class="hero-title">Photo &rarr; Cinematic Video.</h2>
+                <p class="hero-subtitle">We transform your listing photos into premium cinematic tours — without entering the property.</p>
+                <p class="hero-proof">No scheduling &nbsp;·&nbsp; No crews &nbsp;·&nbsp; 48-hour delivery</p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="#portfolio">See Results &rarr;</a>
+                    <a class="btn-outline" href="#contact">Get Your Tour</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HOW IT WORKS -->
+    <section class="how">
+        <div class="container">
+            <div style="text-align:center; margin-bottom:10px;">
+                <span class="section-label" style="display:inline-block;">How It Works</span>
+                <h2 class="section-title" style="font-size:clamp(22px,3.5vw,36px);">From Static Photos to Cinematic Tour in 3 Steps</h2>
+            </div>
+            <div class="how-steps">
+                <div class="how-step">
+                    <div class="step-num">1</div>
+                    <h4>Send Your Photos</h4>
+                    <p>Share your existing listing photos with us — any quality, any format. No site visit required from our team.</p>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">2</div>
+                    <h4>IVA Creates Your Tour</h4>
+                    <p>Our proprietary AI agent transforms your statics into a flowing, emotional cinematic narrative tailored to your property.</p>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">3</div>
+                    <h4>Receive in 48 Hours</h4>
+                    <p>Your finished cinematic tour lands in your inbox, ready to upload to portals, social, and your listings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======== PORTFOLIO ======== -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <span class="section-label">Portfolio</span>
+            <h2 class="section-title">Real Properties. Real Results.</h2>
+            <p class="section-sub">From eco-homes in Surrey to Chelsea townhouses — every cinematic tour created entirely from existing listing photos.</p>
+
+            <!-- ── TOUR 01: COURTLANDS PARK ── -->
+            <div style="margin-top: 60px;">
+                <div class="tour-header">
+                    <h2>Courtlands Park — Surrey</h2>
+                    <p>A stunning transformation of House BH1 within a development of 13 striking eco-homes. We took static architecture shots and created a flowing, emotional narrative — no site visit, no crew.</p>
+                </div>
+
+                <div class="ba-grid">
+                    <div class="ba-col">
+                        <span class="label-badge before">Before — Static Listing Photos</span>
+                        <div class="photo-grid">
+                            <figure class="ph"><img src="images/DSC_2820.jpg" alt="Exterior Front"></figure>
+                            <figure class="ph"><img src="images/DSC_2818.jpg" alt="Patio View"></figure>
+                            <figure class="ph"><img src="images/DSC_2813.jpg" alt="Side Profile"></figure>
+                            <figure class="ph"><img src="images/DSC_2806.jpg" alt="Kitchen Island"></figure>
+                            <figure class="ph"><img src="images/DSC_2800.jpg" alt="Living Room"></figure>
+                            <figure class="ph"><img src="images/DSC_2788.jpg" alt="Dining Area"></figure>
+                            <figure class="ph"><img src="images/DSC_2755.jpg" alt="Children's Room"></figure>
+                            <figure class="ph"><img src="images/DSC_2751.jpg" alt="Luxury Bathroom"></figure>
+                            <figure class="ph"><img src="images/DSC_2719.jpg" alt="Master Suite"></figure>
+                        </div>
+                    </div>
+                    <div class="ba-col">
+                        <span class="label-badge after">After — IVA Cinematic Tour</span>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata">
+                                <source src="videos/Haus.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-stats">
+                    <div class="case-stat"><div class="num">48hrs</div><div class="lbl">From photos received to tour delivered</div></div>
+                    <div class="case-stat"><div class="num">Zero</div><div class="lbl">Site visits or crew required</div></div>
+                    <div class="case-stat"><div class="num">+40%</div><div class="lbl">More enquiries vs static-only listings</div></div>
+                </div>
+            </div>
+
+            <hr class="tour-separator">
+
+            <!-- ── TOUR 02: SIENNA FLAT ── -->
+            <div>
+                <div class="tour-header">
+                    <h2>The Sienna Flat — Central London</h2>
+                    <p>A vacant 2-bedroom apartment transformed from empty listing photos into a warm, aspirational cinematic tour that sold £15,000 above asking price in under two weeks.</p>
+                </div>
+
+                <div class="ba-grid">
+                    <div class="ba-col">
+                        <span class="label-badge before">Before — Raw Empty State</span>
+                        <div class="photo-grid">
+                            <figure class="ph"><img src="images/SiennaFlat_before_1.jpg" alt="Sienna living room before"></figure>
+                            <figure class="ph"><img src="images/SiennaFlat_before_2.jpg" alt="Sienna kitchen before"></figure>
+                            <figure class="ph"><img src="images/SiennaFlat_before_3.jpg" alt="Sienna bedroom before"></figure>
+                            <figure class="ph"><img src="images/SiennaFlat_after_1.jpg" alt="Sienna after 1"></figure>
+                            <figure class="ph"><img src="images/SiennaFlat_after_2.jpg" alt="Sienna after 2"></figure>
+                            <figure class="ph"><img src="images/SiennaFlat_after_3.jpg" alt="Sienna after 3"></figure>
+                        </div>
+                    </div>
+                    <div class="ba-col">
+                        <span class="label-badge after">After — IVA Cinematic Tour</span>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata" poster="images/SiennaFlat_after_1.jpg">
+                                <source src="videos/sienna-cream-final.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-stats">
+                    <div class="case-stat"><div class="num">47%</div><div class="lbl">More viewing requests vs previous listing</div></div>
+                    <div class="case-stat"><div class="num">£15K</div><div class="lbl">Above asking price achieved</div></div>
+                    <div class="case-stat"><div class="num">11 Days</div><div class="lbl">From listing to offer accepted</div></div>
+                </div>
+            </div>
+
+            <hr class="tour-separator">
+
+            <!-- ── TOUR 03: CHELSEA POWERHOUSE ── -->
+            <div>
+                <div class="tour-header">
+                    <h2>Chelsea Powerhouse — Chelsea, London</h2>
+                    <p>A five-bedroom Chelsea townhouse. Existing photos elevated into a high-end cinematic production that generated international buyer interest within hours of going live.</p>
+                </div>
+
+                <div class="ba-grid">
+                    <div class="ba-col">
+                        <span class="label-badge before">Before — Static Listing Photos</span>
+                        <div class="photo-grid">
+                            <figure class="ph"><img src="images/ChelseaPowerhouse_before_1.jpg" alt="Chelsea reception before"></figure>
+                            <figure class="ph"><img src="images/ChelseaPowerhouse_before_2.jpg" alt="Chelsea kitchen before"></figure>
+                            <figure class="ph"><img src="images/ChelseaPowerhouse_before_3.jpg" alt="Chelsea bedroom before"></figure>
+                            <figure class="ph"><img src="images/ChelseaPowerhouse_after_1.jpg" alt="Chelsea after 1"></figure>
+                            <figure class="ph"><img src="images/ChelseaPowerhouse_after_2.jpg" alt="Chelsea after 2"></figure>
+                            <figure class="ph"><img src="images/ChelseaPowerhouse_after_3.jpg" alt="Chelsea after 3"></figure>
+                        </div>
+                    </div>
+                    <div class="ba-col">
+                        <span class="label-badge after">After — IVA Cinematic Tour</span>
+                        <div class="video-wrap">
+                            <video controls playsinline preload="metadata" poster="images/ChelseaPowerhouse_after_1.jpg">
+                                <source src="videos/chelsea-powerhouse-tour.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-stats">
+                    <div class="case-stat"><div class="num">6 Days</div><div class="lbl">Time on market before offer accepted</div></div>
+                    <div class="case-stat"><div class="num">22%</div><div class="lbl">Above asking price achieved</div></div>
+                    <div class="case-stat"><div class="num">3×</div><div class="lbl">More qualified enquiries vs comparable listings</div></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat"><div class="stat-number">20–40%</div><div class="stat-label">Booking Increase</div></div>
+                <div class="stat"><div class="stat-number">15–26%</div><div class="stat-label">Premium Pricing</div></div>
+                <div class="stat"><div class="stat-number">48hrs</div><div class="stat-label">Turnaround</div></div>
+                <div class="stat"><div class="stat-number">Zero</div><div class="stat-label">Site Visits Needed</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews">
+        <div class="container">
+            <span class="section-label">Client Reviews</span>
+            <h2 class="section-title">What Our Clients Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The Sienna Flat transformation was extraordinary. Listed Tuesday with IVALIZE assets, had three offers by Friday. Virtual staging made buyers fall in love before stepping through the door."</p>
+                    <div class="reviewer"><strong>James Whitfield</strong><span>Senior Sales Partner, Beauchamp Estates</span></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Chelsea Powerhouse had buyers calling within hours of going live. Cinematic quality genuinely indistinguishable from a £5,000 production — and we had it delivered in 36 hours."</p>
+                    <div class="reviewer"><strong>Sarah Chen</strong><span>Director, Knight Frank Chelsea</span></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The Courtlands Park tour was phenomenal. We sent the photos on Monday morning and had the finished video by Wednesday. House BH1 went under offer within 5 days of listing."</p>
+                    <div class="reviewer"><strong>Oliver Drummond</strong><span>Development Sales Manager, Countryside Properties</span></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"As a developer we need quality at scale. IVALIZE delivers consistent premium assets across every unit — same quality whether it's a studio or a penthouse. Game-changing for off-plan sales."</p>
+                    <div class="reviewer"><strong>Marcus Thompson</strong><span>Property Developer, Aldgate Square Developments</span></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"No crews, no access requests, no scheduling headaches. We just send the photos and get a world-class video back. I now use IVALIZE on every single listing. The ROI is undeniable."</p>
+                    <div class="reviewer"><strong>Rachel Davies</strong><span>Associate Director, Savills Residential</span></div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The cinematic tours have completely transformed our international proposition. Properties that once required overseas buyers to fly in now close remotely — the quality gives buyers full confidence."</p>
+                    <div class="reviewer"><strong>Emma Hartley</strong><span>International Sales Director, JLL Residential</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-form-container">
+                <div class="form-header">
+                    <h3>Get Your Custom Tour</h3>
+                    <p>Share your listing URL or photos and we'll deliver a cinematic preview of your property.</p>
+                </div>
+                <form name="property-inquiry" method="POST" data-netlify="true" class="consultation-form">
+                    <input type="hidden" name="form-name" value="property-inquiry" />
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" name="name" placeholder="Full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Listing URL</label>
+                        <input type="text" name="listing_url" placeholder="Rightmove, Zoopla, Airbnb, or your own URL">
+                    </div>
+                    <div class="form-group">
+                        <label>Property Type</label>
+                        <select name="property_type">
+                            <option value="" disabled selected>Select type</option>
+                            <option>Apartment / Flat</option>
+                            <option>House / Townhouse</option>
+                            <option>Villa / Estate</option>
+                            <option>Holiday Let / Airbnb</option>
+                            <option>New Development</option>
+                            <option>Commercial</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="form-submit-btn">Request Property Tour Preview &rarr;</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p>&copy; 2026 IVALIZE. AI-Powered Premium Content.</p>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="fashion.html">Fashion</a>
+                    <a href="ecommerce.html">E-Commerce</a>
+                    <a href="tours.html">Property</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTop" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+            document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+        });
+        document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+
+</body>
+</html>
